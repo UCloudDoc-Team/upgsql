@@ -29,7 +29,7 @@
 | 检索与文本 | 12 | [查看文档](#检索与文本) |
 | 时序与消息 | 13 | [查看文档](#时序与消息) |
 | 数据类型与分区 | 24 | [查看文档](#数据类型与分区) |
-| 跨库与联邦 | 15 | [查看文档](#跨库与联邦) |
+| 跨库与联邦 | 14 | [查看文档](#跨库与联邦) |
 | 运维与监控 | 23 | [查看文档](#运维与监控) |
 | 安全与合规 | 7 | [查看文档](#安全与合规) |
 | 过程语言 | 8 | [查看文档](#过程语言) |
@@ -2078,14 +2078,13 @@ SELECT id, content, updated_at FROM docs;
 
 ### 跨库与联邦
 
-跨库/跨实例访问、逻辑复制、变更捕获与文件、日志外部数据源。 本类共 15 个插件。
+跨库/跨实例访问、逻辑复制、变更捕获与文件、日志外部数据源。 本类共 14 个插件。
 
 <div id="fdw-index"></div>
 
 | 插件 | 用途 | 是否需要预加载（重启） |
 | --- | --- | --- |
 | [dblink](#dblink) | dblink 允许在一个数据库会话中连接并查询另一个 PostgreSQL 数据库（可以是同实例的其他库，也可以是其… | 否 |
-| [postgres_fdw](#postgres_fdw) | postgres_fdw 是 PostgreSQL 官方外部数据包装器，可把远端 PostgreSQL 的表映射为本… | 否 |
 | [mysql_fdw](#mysql_fdw) | mysql_fdw 让 PostgreSQL 可以直接读写 MySQL / MariaDB 中的数据，把远端 MyS… | 否 |
 | [oracle_fdw](#oracle_fdw) | Oracle 外部数据包装器，把远端 Oracle 表映射为本地外部表，在 PostgreSQL 中直接查询 Ora… | 否 |
 | [tds_fdw](#tds_fdw) | TDS 外部数据包装器，把 SQL Server / Sybase 的表映射为本地外部表，在 PostgreSQL … | 否 |
@@ -2127,39 +2126,6 @@ SELECT *
 FROM dblink('conn1', 'SELECT id, name FROM public.customers WHERE id < 100')
      AS t(id int, name text);
 
-```
-
-完整说明（支持版本、参数与注意事项）见本节。
-
-[↑ 返回跨库与联邦插件一览](#fdw-index)
-
-<div id="postgres_fdw"></div>
-
-#### postgres_fdw
-
-postgres_fdw 是 PostgreSQL 官方外部数据包装器，可把远端 PostgreSQL 的表映射为本地「外部表」，像访问本地表一样查询（并可写入）。相比 dblink，它支持下推、批量抓取与统计信息收集，是跨库 / 跨实例访问的首选方式。
-
-```sql
-CREATE EXTENSION IF NOT EXISTS postgres_fdw;
-```
-
-**使用示例**
-
-```sql
--- 1. 创建插件
-CREATE EXTENSION IF NOT EXISTS postgres_fdw;
-
--- 2. 定义远端实例
-CREATE SERVER remote_pg
-FOREIGN DATA WRAPPER postgres_fdw
-OPTIONS (host '<目标地址>', port '5432', dbname '<目标库>', fetch_size '1000');
-
--- 3. 定义账号映射（本地 root -> 远端账号）
-CREATE USER MAPPING FOR root
-SERVER remote_pg
-OPTIONS (user 'root', password '<密码>');
-
--- 4. 批量导入远端表（推荐）
 ```
 
 完整说明（支持版本、参数与注意事项）见本节。
