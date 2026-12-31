@@ -18,6 +18,7 @@
     * 备份与恢复
        * [备份](/upgsql/guide/backup)
        * [恢复](/upgsql/guide/recovery)
+       * [快照备份](/upgsql/guide/snapshot-backup)
     * [配置升降级管理](/upgsql/guide/upgrade)
     * 插件市场
         * [注意事项](/upgsql/guide/plugin-market#注意事项)
